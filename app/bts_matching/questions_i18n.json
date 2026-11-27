@@ -1,0 +1,268 @@
+{
+  "axes": {
+    "A": {
+      "leftCode": "T",
+      "rightCode": "Q",
+      "ko": { "name": "소통", "left": "정 많은 (T)", "right": "빠르고 간편한 (Q)" },
+      "en": { "name": "Communication", "left": "Warm Talk (T)", "right": "Quick & Easy (Q)" },
+      "ja": { "name": "コミュニケーション", "left": "人情・会話 (T)", "right": "迅速・手軽 (Q)" },
+      "zh": { "name": "沟通风格", "left": "热情唠嗑 (T)", "right": "快捷利落 (Q)" },
+      "fr": { "name": "Communication", "left": "Chaleureux (T)", "right": "Rapide (Q)" },
+      "es": { "name": "Comunicación", "left": "Cercano (T)", "right": "Rápido (Q)" }
+    },
+    "B": {
+      "leftCode": "C",
+      "rightCode": "N",
+      "ko": { "name": "취향", "left": "전통 레시피 (C)", "right": "새로운 메뉴 (N)" },
+      "en": { "name": "Taste", "left": "Classic (C)", "right": "New & Trendy (N)" },
+      "ja": { "name": "好み", "left": "伝統の味 (C)", "right": "新メニュー (N)" },
+      "zh": { "name": "口味偏好", "left": "传统经典 (C)", "right": "创新潮流 (N)" },
+      "fr": { "name": "Goût", "left": "Classique (C)", "right": "Nouveau (N)" },
+      "es": { "name": "Gusto", "left": "Clásico (C)", "right": "Nuevo (N)" }
+    },
+    "C": {
+      "leftCode": "V",
+      "rightCode": "P",
+      "ko": { "name": "가치", "left": "푸짐한 가성비 (V)", "right": "고급스러운 품질 (P)" },
+      "en": { "name": "Value", "left": "Generous Value (V)", "right": "Premium Quality (P)" },
+      "ja": { "name": "価値", "left": "ボリューム・お得 (V)", "right": "厳選・高品質 (P)" },
+      "zh": { "name": "价值取向", "left": "分量实惠 (V)", "right": "精选品质 (P)" },
+      "fr": { "name": "Valeur", "left": "Généreux (V)", "right": "Premium (P)" },
+      "es": { "name": "Valor", "left": "Abundante (V)", "right": "Premium (P)" }
+    }
+  },
+  "types": {
+    "TCV": {
+      "ko": { "customerName": "정 많은 단골손님", "merchantName": "덤 퍼주는 인심 사장님", "desc": "사장님과 따뜻한 대화를 나누며 정을 쌓고, 전통의 맛을 푸짐하게 즐기는 스타일이에요." },
+      "en": { "customerName": "Warm Regular Guest", "merchantName": "Generous Bonus Owner", "desc": "Loves friendly chats, warm hospitality, and generous portions of classic market food." },
+      "ja": { "customerName": "人情派の常連さん", "merchantName": "おまけ満点の人情店主", "desc": "店主との温かい会話を楽しみながら、伝統の味をたっぷり味わうスタイルです。" },
+      "zh": { "customerName": "重情老主顾", "merchantName": "大方送添头老板", "desc": "喜欢与老板亲切唠嗑，尽情享受分量十足的传统老味道。" },
+      "fr": { "customerName": "Habitué Chaleureux", "merchantName": "Marchand au Grand Cœur", "desc": "Aime discuter chaleureusement et savourer des plats traditionnels généreux." },
+      "es": { "customerName": "Cliente Cercano", "merchantName": "Dueño Generoso", "desc": "Disfruta de charlas cálidas y porciones abundantes de sabores tradicionales." }
+    },
+    "TCP": {
+      "ko": { "customerName": "단골 맛집 감정사", "merchantName": "고집 있는 장인 사장님", "desc": "사장님과의 정겨운 소통을 좋아하면서도, 대대로 내려온 전통 레시피와 최상급 재료의 깊은 맛을 알아보는 미식가예요." },
+      "en": { "customerName": "Heritage Gourmet Critic", "merchantName": "Stubborn Master Artisan", "desc": "Values warm conversations along with time-honored recipes made from top-grade ingredients." },
+      "ja": { "customerName": "老舗グルメ鑑定家", "merchantName": "こだわりの職人店主", "desc": "店主との触れ合いを大切にしつつ、代々受け継がれた伝統レシピと厳選素材を愛する美食家です。" },
+      "zh": { "customerName": "老字号美食鉴赏家", "merchantName": "坚守匠心老板", "desc": "既喜欢有人情味的交流，又懂得品味传承配方与顶级食材的深厚风味。" },
+      "fr": { "customerName": "Connaisseur d'Artisanat", "merchantName": "Maître Artisan Traditionnel", "desc": "Apprécie l'accueil chaleureux et les recettes ancestrales aux ingrédients d'exception." },
+      "es": { "customerName": "Catador de Tradición", "merchantName": "Maestro Artesano", "desc": "Valora el trato cercano y las recetas tradicionales con ingredientes de primera calidad." }
+    },
+    "TNV": {
+      "ko": { "customerName": "시장 탐험가", "merchantName": "수다스러운 신메뉴 사장님", "desc": "상인분들과 유쾌하게 수다 떨며 시장 골목에 새로 나온 이색 메뉴를 푸짐하고 가성비 있게 도장깨기하는 탐험가예요." },
+      "en": { "customerName": "Lively Market Explorer", "merchantName": "Chatty New-Menu Creator", "desc": "Enjoys cheerful banter with merchants while hunting down exciting new street foods at great value." },
+      "ja": { "customerName": "市場探検家", "merchantName": "おしゃべり新メニュー店主", "desc": "店主と楽しくおしゃべりしながら、市場の新作メニューをお得に食べ歩く探検家です。" },
+      "zh": { "customerName": "市场探险家", "merchantName": "健谈新品主理人", "desc": "喜欢和摊主愉快聊天，打卡市场里量大实惠的新奇美食。" },
+      "fr": { "customerName": "Explorateur du Marché", "merchantName": "Créateur Convivial", "desc": "Adore papoter avec les marchands et découvrir de nouvelles spécialités généreuses." },
+      "es": { "customerName": "Explorador del Mercado", "merchantName": "Creador Conversador", "desc": "Disfruta charlando con los comerciantes mientras descubre nuevos platos abundantes." }
+    },
+    "TNP": {
+      "ko": { "customerName": "트렌드 미식가", "merchantName": "감각파 스타 사장님", "desc": "사장님의 특별한 철학이 담긴 신메뉴와 감각적인 프리미엄 먹거리를 찾아다니며 이야기와 품질을 모두 챙기는 스타일이에요." },
+      "en": { "customerName": "Trendy Gourmet", "merchantName": "Sensible Star Chef", "desc": "Seeks out creative, premium market delicacies and loves hearing the story behind each dish." },
+      "ja": { "customerName": "トレンド美食家", "merchantName": "感性派スター店主", "desc": "店主のこだわりが詰まった新作プレミアムメニューとストーリーの両方を楽しむタイプです。" },
+      "zh": { "customerName": "潮流美食家", "merchantName": "质感明星主理人", "desc": "追寻蕴含独特理念的精品创新美食，既爱听故事也讲究高品质。" },
+      "fr": { "customerName": "Gourmet Tendance", "merchantName": "Chef Créatif Star", "desc": "Recherche des créations raffinées et aime partager la passion du marchand." },
+      "es": { "customerName": "Gourmet de Tendencias", "merchantName": "Chef Estrella Creativo", "desc": "Busca creaciones gourmet innovadoras y disfruta de la historia detrás de cada plato." }
+    },
+    "QCV": {
+      "ko": { "customerName": "알뜰 장보기형", "merchantName": "빠르고 푸짐한 노포", "desc": "군더더기 없이 빠르고 간편하게 주문하면서도, 오랜 세월 검증된 전통 먹거리를 양 많고 알뜰하게 챙기는 실속파예요." },
+      "en": { "customerName": "Smart Classic Shopper", "merchantName": "Fast & Generous Old Stall", "desc": "Prefers quick, no-fuss service with big, budget-friendly portions of tried-and-true traditional food." },
+      "ja": { "customerName": "賢いお買い物派", "merchantName": "早くて大盛りな老舗", "desc": "スピーディーに注文しつつ、長年愛される伝統グルメをたっぷりお得に楽しむ実利派です。" },
+      "zh": { "customerName": "精明采购派", "merchantName": "利落大份老铺", "desc": "喜欢快捷利落地买单，同时把分量十足、口碑过硬的传统美味装满购物袋。" },
+      "fr": { "customerName": "Acheteur Malin", "merchantName": "Étal Traditionnel Rapide", "desc": "Privilégie un service rapide et de belles portions de classiques à prix doux." },
+      "es": { "customerName": "Comprador Práctico", "merchantName": "Puesto Clásico Rápido", "desc": "Prefiere atención rápida y porciones abundantes de comida tradicional a buen precio." }
+    },
+    "QCP": {
+      "ko": { "customerName": "정통파 미식가", "merchantName": "묵묵한 전통 장인", "desc": "말보다 맛으로 승부하는 전통 노포를 선호해요. 깔끔한 응대 속에서 좋은 재료로 정직하게 만든 진짜 전통의 맛을 찾습니다." },
+      "en": { "customerName": "Authentic Purist", "merchantName": "Quiet Traditional Master", "desc": "Lets the flavor speak for itself—appreciating clean service and authentic dishes made with fine ingredients." },
+      "ja": { "customerName": "正統派グルメ", "merchantName": "寡黙な伝統職人", "desc": "言葉より味で勝負する老舗を好み、丁寧な接客と上質な素材による本物の伝統を味わいます。" },
+      "zh": { "customerName": "正统派美食家", "merchantName": "沉默传统匠人", "desc": "偏爱用味道说话的百年老铺，在干净利落的服务中品味上乘食材的正宗风味。" },
+      "fr": { "customerName": "Puriste Authentique", "merchantName": "Artisan Discret", "desc": "Préfère les maisons où la qualité des ingrédients et le savoir-faire parlent d'eux-mêmes." },
+      "es": { "customerName": "Gourmet Purista", "merchantName": "Artesano Discreto", "desc": "Prefiere los locales donde la calidad del ingrediente y la receta clásica hablan por sí solos." }
+    },
+    "QNV": {
+      "ko": { "customerName": "가성비 사냥꾼", "merchantName": "효율파 신메뉴 사장님", "desc": "빠른 픽업과 깔끔한 동선을 선호하며, 시장에서 새롭게 떠오르는 가성비 만점 신메뉴를 누구보다 빠르게 찾아내는 스마트 쇼퍼예요." },
+      "en": { "customerName": "Value Trend Hunter", "merchantName": "Efficient New-Menu Stall", "desc": "Loves fast pickup and smartly discovers the best-value new snacks trending in the market." },
+      "ja": { "customerName": "コスパハンター", "merchantName": "効率派の新作店主", "desc": "スムーズな受け取りを好み、市場で話題のコスパ抜群な新メニューを素早く見つけます。" },
+      "zh": { "customerName": "性价比猎人", "merchantName": "高效新品老板", "desc": "喜欢快速取餐，总能第一时间发掘市场里高性价比的网红新品。" },
+      "fr": { "customerName": "Chasseur de Bons Plans", "merchantName": "Stand Innovant & Rapide", "desc": "Aime le service express et déniche les nouveautés les plus avantageuses du marché." },
+      "es": { "customerName": "Cazador de Ofertas", "merchantName": "Puesto Nuevo y Ágil", "desc": "Prefiere recogida rápida y descubre antes que nadie las novedades más rentables." }
+    },
+    "QNP": {
+      "ko": { "customerName": "도시형 미식가", "merchantName": "세련된 프리미엄 가게", "desc": "깔끔한 포장과 신속한 결제, 그리고 엄선된 고급 재료로 만든 세련된 퓨전·프리미엄 시장 먹거리를 선호하는 모던 미식가예요." },
+      "en": { "customerName": "Modern Urban Gourmet", "merchantName": "Sleek Premium Boutique", "desc": "Appreciates neat packaging, quick mobile checkout, and refined fusion dishes made with premium ingredients." },
+      "ja": { "customerName": "都会派グルメ", "merchantName": "洗練されたプレミアム店", "desc": "きれいな包装とスマートな決済、厳選素材で作られたモダンな市場グルメを好みます。" },
+      "zh": { "customerName": "都市型美食家", "merchantName": "精致精品店铺", "desc": "青睐精美包装、快捷支付，以及用严选高级食材打造的摩登融合美食。" },
+      "fr": { "customerName": "Gourmet Urbain", "merchantName": "Boutique Premium Moderne", "desc": "Apprécie les emballages soignés, le service fluide et les créations modernes haut de gamme." },
+      "es": { "customerName": "Gourmet Urbano", "merchantName": "Tienda Premium Moderna", "desc": "Valora el empaque impecable, el pago ágil y los platos fusión de alta calidad." }
+    }
+  },
+  "questions": {
+    "customer": [
+      {
+        "qOrder": 1, "axis": "A",
+        "ko": { "q": "시장에서 사장님이 말을 걸면?", "a": "반갑게 수다를 떤다", "b": "간단히 인사만 한다" },
+        "en": { "q": "When a market merchant starts a conversation with you?", "a": "Chat happily together", "b": "Just give a quick greeting" },
+        "ja": { "q": "市場でお店の人に話しかけられたら？", "a": "嬉しくおしゃべりする", "b": "簡単に挨拶だけする" },
+        "zh": { "q": "在市场里老板热情搭话时，你会？", "a": "开心地和老板唠嗑", "b": "礼貌简短地打个招呼" },
+        "fr": { "q": "Quand un marchand engage la conversation ?", "a": "Je discute avec plaisir", "b": "Je salue brièvement" },
+        "es": { "q": "Cuando un comerciante te habla en el mercado:", "a": "Charlo con gusto", "b": "Saludo brevemente" }
+      },
+      {
+        "qOrder": 2, "axis": "A",
+        "ko": { "q": "\"하나 더 줄게\"라며 덤을 주신다면?", "a": "정이 느껴져서 정말 좋다", "b": "조금 부담스럽게 느껴진다" },
+        "en": { "q": "When the owner says \"I'll give you one extra for free\"?", "a": "Love the warm generosity!", "b": "Feel a little pressured" },
+        "ja": { "q": "「もう一つおまけするよ」と言われたら？", "a": "人情が感じられて嬉しい", "b": "少し気を使ってしまう" },
+        "zh": { "q": "老板说“再多送你一个”时，你觉得？", "a": "感受到满满人情味，超开心", "b": "稍微有点不好意思" },
+        "fr": { "q": "Si le marchand vous offre un petit supplément :", "a": "J'adore cette générosité", "b": "Cela me gêne un peu" },
+        "es": { "q": "Si el vendedor te dice \"te doy uno más de regalo\":", "a": "Me encanta su calidez", "b": "Me da un poco de apuro" }
+      },
+      {
+        "qOrder": 3, "axis": "A",
+        "ko": { "q": "시장에서 결제할 때 선호하는 방식은?", "a": "사장님과 이야기하며 천천히 결제", "b": "앱 선결제로 기다림 없이 바로 픽업" },
+        "en": { "q": "How do you prefer to pay and order at the market?", "a": "Take my time chatting with the owner", "b": "Pre-pay on the app for instant pickup" },
+        "ja": { "q": "市場での注文・会計で好きなスタイルは？", "a": "店主と会話しながらゆっくり会計", "b": "アプリ事前決済ですぐ受け取り" },
+        "zh": { "q": "在市场结账时你更喜欢哪种方式？", "a": "边和老板聊天边慢慢结账", "b": "手机提前下单直接快速取餐" },
+        "fr": { "q": "Pour commander et payer au marché :", "a": "Prendre le temps d'échanger", "b": "Commander vite et retirer sans attendre" },
+        "es": { "q": "Al pagar en el mercado prefieres:", "a": "Hablar con calma con el dueño", "b": "Pagar rápido y recoger al instante" }
+      },
+      {
+        "qOrder": 4, "axis": "B",
+        "ko": { "q": "처음 가는 시장 가게에서 고르는 메뉴는?", "a": "오래 사랑받은 대표 간판 메뉴", "b": "호기심을 자극하는 특별한 신메뉴" },
+        "en": { "q": "At a market stall you visit for the first time, what do you pick?", "a": "The classic signature dish", "b": "An exciting new menu item" },
+        "ja": { "q": "初めて行く市場のお店で選ぶメニューは？", "a": "長年愛される看板メニュー", "b": "好奇心をそそる新メニュー" },
+        "zh": { "q": "第一次去一家市场店铺时，你会点？", "a": "最经典的招牌老菜品", "b": "让人好奇的特色新品" },
+        "fr": { "q": "Dans une boutique que vous découvrez :", "a": "La spécialité traditionnelle", "b": "Une nouveauté originale" },
+        "es": { "q": "En un puesto que visitas por primera vez eliges:", "a": "El plato clásico de siempre", "b": "Una receta nueva y original" }
+      },
+      {
+        "qOrder": 5, "axis": "B",
+        "ko": { "q": "가게 앞 간판에서 더 끌리는 문구는?", "a": "\"3대째 이어온 전통 운영\"", "b": "\"시장에 처음 나온 새로운 맛\"" },
+        "en": { "q": "Which sign in front of a stall attracts you more?", "a": "\"Family-run for 3 generations\"", "b": "\"Brand-new flavor in the market\"" },
+        "ja": { "q": "お店の看板でより惹かれるキャッチコピーは？", "a": "「三代続く伝統の味」", "b": "「市場に初登場の新しい味」" },
+        "zh": { "q": "店铺招牌上哪句话更吸引你？", "a": "“传承三代的百年老味”", "b": "“市场首创的全新风味”" },
+        "fr": { "q": "Quelle enseigne vous attire le plus ?", "a": "« Maison fondée il y a 3 générations »", "b": "« Saveur inédite au marché »" },
+        "es": { "q": "¿Qué letrero te llama más la atención?", "a": "\"3 generaciones de tradición\"", "b": "\"Nuevo sabor único en el mercado\"" }
+      },
+      {
+        "qOrder": 6, "axis": "B",
+        "ko": { "q": "전통시장에서 간식을 고른다면?", "a": "약과·식혜 같은 정통 간식", "b": "트렌디한 퓨전 디저트" },
+        "en": { "q": "If you pick a sweet treat at a traditional market?", "a": "Traditional Yakgwa & Sikhye", "b": "Trendy fusion dessert" },
+        "ja": { "q": "伝統市場でおやつを選ぶなら？", "a": "薬菓・シッケなどの伝統おやつ", "b": "おしゃれなフュージョンデザート" },
+        "zh": { "q": "在传统市场挑选甜点小吃时，你选？", "a": "药果、甜米露等传统茶点", "b": "新潮的融合风味甜品" },
+        "fr": { "q": "Pour une pause sucrée au marché :", "a": "Douceurs coréennes traditionnelles", "b": "Dessert fusion tendance" },
+        "es": { "q": "Si eliges un postre en el mercado:", "a": "Dulces coreanos tradicionales", "b": "Postre fusión moderno" }
+      },
+      {
+        "qOrder": 7, "axis": "C",
+        "ko": { "q": "같은 가격이라면 어떤 쪽을 고르나요?", "a": "양이 푸짐하고 많은 쪽", "b": "양은 적당해도 재료가 좋은 쪽" },
+        "en": { "q": "For the same price, which do you prefer?", "a": "Bigger, more generous portions", "b": "Finer, higher-grade ingredients" },
+        "ja": { "q": "同じ値段ならどちらを選びますか？", "a": "量が多くてボリューム満点の方", "b": "量はほどほどでも素材が良い方" },
+        "zh": { "q": "同样价格下，你更倾向于选择？", "a": "分量超大、实惠管饱的", "b": "食材讲究、品质上乘的" },
+        "fr": { "q": "Au même prix, que préférez-vous ?", "a": "Une portion très copieuse", "b": "Des ingrédients de première qualité" },
+        "es": { "q": "Por el mismo precio, ¿qué prefieres?", "a": "Mucha cantidad y abundancia", "b": "Ingredientes de máxima calidad" }
+      },
+      {
+        "qOrder": 8, "axis": "C",
+        "ko": { "q": "전통시장 장보기 예산 스타일은?", "a": "예산 안에서 최대한 알뜰하게 아끼기", "b": "품질이 좋으면 예산을 더 써서라도 구매" },
+        "en": { "q": "What is your market shopping budget style?", "a": "Save as much as possible within budget", "b": "Happy to spend more for top quality" },
+        "ja": { "q": "市場でのお買い物予算スタイルは？", "a": "予算内でできるだけお得に節約", "b": "品質が良ければ少し高くても買う" },
+        "zh": { "q": "你的市场采购预算风格是？", "a": "精打细算，追求最高性价比", "b": "只要品质好，多花点钱也值得" },
+        "fr": { "q": "Votre budget au marché :", "a": "Économiser au maximum", "b": "Dépenser plus si la qualité est excellente" },
+        "es": { "q": "Tu estilo de presupuesto en el mercado:", "a": "Ahorrar al máximo posible", "b": "Pagar más si la calidad lo vale" }
+      },
+      {
+        "qOrder": 9, "axis": "C",
+        "ko": { "q": "음식이나 물건 포장 상태는?", "a": "맛과 양만 좋으면 포장은 상관없음", "b": "선물처럼 깔끔하고 정갈한 포장이 좋음" },
+        "en": { "q": "How much do you care about packaging?", "a": "Don't mind as long as it's tasty & generous", "b": "Prefer neat, gift-ready packaging" },
+        "ja": { "q": "食べ物や商品の包装については？", "a": "味と量が良ければ包装は気にしない", "b": "清潔感があってきれいな包装が良い" },
+        "zh": { "q": "对于食物或商品的包装，你的看法是？", "a": "只要好吃量大，普通袋子就行", "b": "喜欢干净精致、像礼物一样的包装" },
+        "fr": { "q": "Concernant l'emballage :", "a": "Peu importe tant que c'est bon et copieux", "b": "J'aime un emballage soigné et élégant" },
+        "es": { "q": "Respecto al empaque de la comida:", "a": "No importa si sabe bien y es abundante", "b": "Prefiero un empaque limpio y cuidado" }
+      }
+    ],
+    "merchant": [
+      {
+        "qOrder": 1, "axis": "A",
+        "ko": { "q": "가게에 손님이 오면 어떻게 맞이하나요?", "a": "반갑게 안부부터 물어본다", "b": "기다리지 않게 주문부터 빠르게 받는다" },
+        "en": { "q": "When a customer visits your stall, how do you greet them?", "a": "Warmly ask how their day is going", "b": "Take their order quickly so they don't wait" },
+        "ja": { "q": "お店にお客さんが来たらどう迎えますか？", "a": "笑顔で声かけ・世間話から始める", "b": "待たせないよう注文から素早く受ける" },
+        "zh": { "q": "客人来到店里时，您通常怎么招待？", "a": "热情寒暄问候近况", "b": "不让客人久等，快速点单出餐" },
+        "fr": { "q": "Quand un client arrive à votre stand :", "a": "J'échange quelques mots chaleureux", "b": "Je prends la commande rapidement" },
+        "es": { "q": "Cuando llega un cliente a tu puesto:", "a": "Saludo con calidez y converso", "b": "Tomo el pedido rápido sin demoras" }
+      },
+      {
+        "qOrder": 2, "axis": "A",
+        "ko": { "q": "손님에게 덤은 어떻게 챙겨주시나요?", "a": "인심 좋게 자주 더 챙겨준다", "b": "정량대로 정확하게 정해진 양만 드린다" },
+        "en": { "q": "How do you handle free bonus portions (deom)?", "a": "Generously toss in extra bites often", "b": "Serve exact, standardized portions" },
+        "ja": { "q": "お客さんへの「おまけ」はどうしていますか？", "a": "気前よく頻繁におまけを入れる", "b": "決まった分量を正確に提供する" },
+        "zh": { "q": "您平时会给客人送“添头(赠品)”吗？", "a": "经常大方地多塞一点给客人", "b": "按标准克数精准提供" },
+        "fr": { "q": "À propos des petits suppléments offerts :", "a": "J'en ajoute très souvent avec plaisir", "b": "Je sers la portion exacte prévue" },
+        "es": { "q": "Sobre dar un extra gratis al cliente:", "a": "Suelo dar un poco más con frecuencia", "b": "Sirvo la porción exacta establecida" }
+      },
+      {
+        "qOrder": 3, "axis": "A",
+        "ko": { "q": "손님이 몰리는 바쁜 시간대에는?", "a": "바빠도 단골손님과 한마디씩 대화를 나눈다", "b": "대기 줄을 빠르게 줄이는 것이 최우선이다" },
+        "en": { "q": "During peak busy hours at your stall?", "a": "Still exchange friendly words with regulars", "b": "Moving the line quickly is top priority" },
+        "ja": { "q": "お客さんが混み合う忙しい時間帯には？", "a": "忙しくても常連さんと一言交わす", "b": "行列を早くさばくことが最優先" },
+        "zh": { "q": "在客流高峰最忙的时候，您会？", "a": "再忙也会和熟客聊上两句", "b": "优先快速出餐，减少排队时间" },
+        "fr": { "q": "Pendant les heures de pointe :", "a": "J'ai toujours un mot pour les habitués", "b": "Réduire la file d'attente est prioritaire" },
+        "es": { "q": "En las horas de mayor clientela:", "a": "Siempre converso un momento con los clientes", "b": "La prioridad es avanzar la fila rápido" }
+      },
+      {
+        "qOrder": 4, "axis": "B",
+        "ko": { "q": "우리 가게의 주력 메뉴 운영 방식은?", "a": "수십 년 지켜온 전통 레시피 그대로 유지", "b": "계절이나 트렌드에 맞춰 때때로 새롭게 변경" },
+        "en": { "q": "How do you manage your signature menu?", "a": "Keep the same traditional recipe for decades", "b": "Update and add new items with trends" },
+        "ja": { "q": "お店の主力メニューの運営方針は？", "a": "何十年も守ってきた伝統レシピそのまま", "b": "季節やトレンドに合わせて新しく変化" },
+        "zh": { "q": "您店里主打菜品的经营方式是？", "a": "几十年如一日坚持传统配方", "b": "随季节和潮流不断推出新花样" },
+        "fr": { "q": "Pour vos recettes principales :", "a": "La recette traditionnelle inchangée", "b": "Des nouveautés régulières selon la saison" },
+        "es": { "q": "El menú principal de tu negocio:", "a": "Mantiene la receta tradicional por décadas", "b": "Se renueva con nuevas ideas y temporadas" }
+      },
+      {
+        "qOrder": 5, "axis": "B",
+        "ko": { "q": "손님에게 가장 자랑하고 싶은 우리 가게의 강점은?", "a": "오랜 세월 쌓아온 전통과 역사", "b": "다른 곳에 없는 새로운 아이디어와 특별함" },
+        "en": { "q": "What are you most proud to tell customers about your shop?", "a": "Our long-standing heritage and history", "b": "Our unique ideas you won't find elsewhere" },
+        "ja": { "q": "お客さんに一番自慢したいお店の強みは？", "a": "長年積み重ねてきた伝統と歴史", "b": "他にはない新しいアイデアと特別感" },
+        "zh": { "q": "您最想向客人夸赞自家店铺的哪个优点？", "a": "岁月沉淀下来的传统与历史", "b": "别处吃不到的新奇创意与特色" },
+        "fr": { "q": "La plus grande fierté de votre boutique :", "a": "Son histoire et sa tradition", "b": "Ses idées nouvelles et originales" },
+        "es": { "q": "El mayor orgullo de tu tienda es:", "a": "La tradición e historia de muchos años", "b": "Las ideas nuevas y originales" }
+      },
+      {
+        "qOrder": 6, "axis": "B",
+        "ko": { "q": "SNS나 요즘 유행하는 메뉴에 대한 생각은?", "a": "유행을 따라가지 않고 우리만의 맛을 지킨다", "b": "좋은 유행 메뉴는 적극적으로 연구해 도입한다" },
+        "en": { "q": "How do you feel about social media food trends?", "a": "Stick to our authentic taste over fads", "b": "Actively adopt and test trending menus" },
+        "ja": { "q": "SNSや流行のメニューについての考えは？", "a": "流行は追わず自分たちの味を守る", "b": "良いトレンドは積極的に取り入れる" },
+        "zh": { "q": "对于社交媒体上的网红流行菜品，您怎么看？", "a": "不盲目跟风，坚守自家的老味道", "b": "积极研究并引进受欢迎的潮流新品" },
+        "fr": { "q": "Face aux tendances sur les réseaux sociaux :", "a": "Je garde mon goût authentique", "b": "J'adopte volontiers les nouvelles tendances" },
+        "es": { "q": "Respecto a las modas en redes sociales:", "a": "Mantengo nuestro sabor tradicional propio", "b": "Incorporo activamente las tendencias" }
+      },
+      {
+        "qOrder": 7, "axis": "C",
+        "ko": { "q": "우리 가게의 가격과 양 전략은?", "a": "누구나 부담 없게 싸고 푸짐하게 드리기", "b": "제값을 받더라도 최상급 품질로 제대로 드리기" },
+        "en": { "q": "What is your pricing and portion strategy?", "a": "Affordable and super generous for everyone", "b": "Charge a fair price for top-tier quality" },
+        "ja": { "q": "お店の価格とボリュームの戦略は？", "a": "誰でも気軽に買えるよう安くて大盛りに", "b": "適正価格で最高品質のものをしっかり提供" },
+        "zh": { "q": "您店铺的价格与分量策略是？", "a": "价格亲民、分量超足，让大家吃饱", "b": "一分钱一分货，用顶级品质征服味蕾" },
+        "fr": { "q": "Votre stratégie prix et portions :", "a": "Abordable et très copieux", "b": "Le juste prix pour une qualité supérieure" },
+        "es": { "q": "Tu estrategia de precio y cantidad:", "a": "Económico y muy abundante para todos", "b": "Precio justo con la más alta calidad" }
+      },
+      {
+        "qOrder": 8, "axis": "C",
+        "ko": { "q": "가게에서 쓰는 재료를 고르는 기준은?", "a": "대량 구매로 단가를 낮춰 저렴하게 제공", "b": "소량이라도 가장 좋은 고급 재료를 엄선" },
+        "en": { "q": "How do you source ingredients for your stall?", "a": "Buy in bulk to keep customer prices low", "b": "Handpick premium ingredients even in small batches" },
+        "ja": { "q": "お店で使う材料を選ぶ基準は？", "a": "大量仕入れで単価を下げて安く提供", "b": "少量でも一番良い高級素材を厳選" },
+        "zh": { "q": "您店里挑选原材料的标准是？", "a": "批量采购降低成本，回馈实惠价格", "b": "哪怕少量进货也只选最优质的顶级食材" },
+        "fr": { "q": "Pour le choix de vos matières premières :", "a": "Achat en gros pour offrir des petits prix", "b": "Sélection rigoureuse des meilleurs produits" },
+        "es": { "q": "Al elegir los ingredientes de tu tienda:", "a": "Compra al por mayor para dar buen precio", "b": "Selección de ingredientes premium aunque sean pocos" }
+      },
+      {
+        "qOrder": 9, "axis": "C",
+        "ko": { "q": "손님에게 가장 듣고 싶은 칭찬 한마디는?", "a": "\"사장님, 양이 진짜 많고 푸짐해요!\"", "b": "\"사장님, 재료가 좋아서 정말 맛있어요!\"" },
+        "en": { "q": "Which compliment from a customer makes you happiest?", "a": "\"Wow, the portion is huge and generous!\"", "b": "\"The ingredients taste so fresh and premium!\"" },
+        "ja": { "q": "お客さんに言われて一番嬉しい褒め言葉は？", "a": "「店主さん、量が本当に多くて大満足！」", "b": "「素材が良くて本当に美味しい！」" },
+        "zh": { "q": "您最希望听到客人夸赞哪句话？", "a": "“老板，您家分量真是太足太实在了！”", "b": "“老板，这食材一吃就知道讲究，太美味了！”" },
+        "fr": { "q": "Le compliment qui vous fait le plus plaisir :", "a": "« Quelle portion généreuse ! »", "b": "« On sent la qualité exceptionnelle ! »" },
+        "es": { "q": "El cumplido que más te gusta recibir:", "a": "\"¡Qué porción tan grande y generosa!\"", "b": "\"¡Qué ingredientes tan finos y deliciosos!\"" }
+      }
+    ]
+  }
+}

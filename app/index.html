@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F2CFCA" />
+  <title>이음 · 전통시장 지도</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=20261127v13" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="app-bg" aria-hidden="true"></div>
+
+    <!-- ==========================================
+         로그인 · 회원가입 & 역할(이용자 / 상인) 선택 화면
+         ========================================== -->
+    <section class="login-overlay" id="loginOverlay">
+      <div class="login-card">
+        <div class="login-lang-row" id="loginLangRow"></div>
+        <img src="assets/awning.png" alt="이음" class="login-awning" />
+        <h1 class="login-title" id="i18nLoginTitle">이음 (IEUM)</h1>
+        <p class="login-sub" id="i18nLoginSub">사람과 전통시장을 이음하다<br/>이용자 또는 상인 역할을 선택해 주세요.</p>
+
+        <!-- 1. 역할 선택 탭 (이용자 vs 상인) -->
+        <div class="role-tabs" role="tablist">
+          <button type="button" class="role-tab active" data-login-role="customer" id="tabRoleCustomer">
+            <span class="role-emoji">🛍️</span>
+            <strong id="i18nRoleCustomerTitle">일반 이용자</strong>
+          </button>
+          <button type="button" class="role-tab" data-login-role="merchant" id="tabRoleMerchant">
+            <span class="role-emoji">🏪</span>
+            <strong id="i18nRoleMerchantTitle">전통시장 상인</strong>
+          </button>
+        </div>
+
+        <!-- 2. 로그인 / 회원가입 모드 전환 탭 -->
+        <div class="auth-mode-switch" role="tablist">
+          <button type="button" class="auth-mode-tab active" data-auth-mode="login" id="tabAuthLogin">로그인</button>
+          <button type="button" class="auth-mode-tab" data-auth-mode="signup" id="tabAuthSignup">회원가입</button>
+        </div>
+
+        <!-- 3-A. [로그인] 폼 (아이디 / 비밀번호 + 소셜 로그인) -->
+        <div class="login-panel" id="authPanelLogin">
+          <div class="form-field">
+            <label for="loginIdInput" id="i18nLoginIdLabel">아이디</label>
+            <input type="text" id="loginIdInput" placeholder="아이디를 입력하세요" autocomplete="username" />
+          </div>
+          <div class="form-field">
+            <label for="loginPwInput" id="i18nLoginPwLabel">비밀번호</label>
+            <input type="password" id="loginPwInput" placeholder="비밀번호를 입력하세요" autocomplete="current-password" />
+          </div>
+
+          <!-- 상인 역할로 로그인할 때 내 가게 선택 -->
+          <div class="form-field" id="loginMerchantStoreField" hidden>
+            <label for="loginMerchantStoreSelect" id="i18nSelectMyStoreLabel">로그인할 내 가게</label>
+            <select id="loginMerchantStoreSelect"></select>
+          </div>
+
+          <button type="button" class="btn-primary" id="btnSubmitLogin">🛍️ 이용자로 로그인</button>
+
+          <!-- 소셜 로그인 (카카오 / 구글 — 백엔드 API 연동용 프론트 버튼) -->
+          <div class="social-divider">
+            <span id="i18nSocialDivider">또는 간편 로그인</span>
+          </div>
+          <div class="social-btn-group">
+            <button type="button" class="social-btn kakao-btn" id="btnKakaoLogin" data-oauth-provider="kakao">
+              <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#191919" d="M12 4C6.925 4 2.81 7.193 2.81 11.132c0 2.55 1.716 4.788 4.302 6.046-.14.513-.902 3.297-.933 3.516 0 0-.019.156.083.216.102.06.222.014.222.014.293-.041 3.394-2.222 3.93-2.598.513.073 1.043.112 1.586.112 5.075 0 9.19-3.193 9.19-7.132C21.19 7.193 17.075 4 12 4z"/>
+              </svg>
+              <span id="i18nKakaoLoginBtn">카카오로 시작하기</span>
+            </button>
+
+            <button type="button" class="social-btn google-btn" id="btnGoogleLogin" data-oauth-provider="google">
+              <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M21.35 11.1h-9.17v2.73h6.51c-.33 1.81-1.5 3.34-3.2 4.37v3.62h5.18c3.03-2.79 4.78-6.9 4.78-11.78 0-.8-.08-1.57-.22-2.31z"/>
+                <path fill="#34A853" d="M12.18 22c4.32 0 7.95-1.43 10.6-3.88l-5.18-3.62c-1.44.97-3.28 1.55-5.42 1.55-4.17 0-7.7-2.81-8.96-6.59H-2.1v3.73C.54 18.43 5.94 22 12.18 22z" transform="translate(1 0) scale(0.95)"/>
+                <path fill="#FBBC05" d="M3.54 13.78A6.98 6.98 0 0 1 3.17 11.5c0-.79.14-1.56.37-2.28V5.49H-1.5A11.47 11.47 0 0 0-2.75 11.5c0 2.15.49 4.19 1.25 6.01l5.04-3.73z" transform="translate(2.75 0.5) scale(0.9)"/>
+                <path fill="#EA4335" d="M12.18 4.95c2.35 0 4.46.81 6.12 2.4l4.59-4.59C20.12.24 16.5-1.15 12.18-1.15 5.94-1.15.54 2.42-2.1 7.66l5.32 3.73c1.26-3.78 4.79-6.44 8.96-6.44z" transform="translate(1 1.15) scale(0.95)"/>
+              </svg>
+              <span id="i18nGoogleLoginBtn">Google로 시작하기</span>
+            </button>
+          </div>
+
+          <div class="auth-switch-foot">
+            <span id="i18nNoAccountYet">아직 계정이 없으신가요?</span>
+            <button type="button" class="link-btn" id="btnGotoSignup">회원가입하기</button>
+          </div>
+        </div>
+
+        <!-- 3-B. [회원가입] 폼 (아이디 / 비밀번호 / 닉네임 + 상인일 경우 가게 등록) -->
+        <div class="login-panel" id="authPanelSignup" hidden>
+          <div class="form-field">
+            <label for="signupIdInput" id="i18nSignupIdLabel">아이디 (필수)</label>
+            <input type="text" id="signupIdInput" placeholder="사용할 아이디 입력 (영문/숫자)" autocomplete="username" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="signupPwInput" id="i18nSignupPwLabel">비밀번호 (필수)</label>
+              <input type="password" id="signupPwInput" placeholder="비밀번호 입력" autocomplete="new-password" />
+            </div>
+            <div class="form-field">
+              <label for="signupPwConfirmInput" id="i18nSignupPwConfirmLabel">비밀번호 확인</label>
+              <input type="password" id="signupPwConfirmInput" placeholder="비밀번호 재입력" autocomplete="new-password" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="signupNameInput" id="i18nSignupNameLabel">닉네임 / 이름 (필수)</label>
+            <input type="text" id="signupNameInput" placeholder="닉네임 또는 사장님 성함 입력" maxlength="16" />
+          </div>
+
+          <!-- [상인 회원가입 시에만 보이는 가게 & 상인코드 등록 영역] -->
+          <div id="signupMerchantFieldsBox" hidden>
+            <div class="merchant-reg-divider" id="i18nMerchantRegDivider">🏪 상인 인증 및 내 가게 등록</div>
+            <div class="form-field">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label for="loginMerchantCodeInput" id="i18nMerchantCodeLabel">관리자 발급 상인 코드</label>
+                <button type="button" class="code-fill-chip" id="btnAutoFillCode">시연 코드 자동입력 (IEUM-2026)</button>
+              </div>
+              <input type="text" id="loginMerchantCodeInput" value="IEUM-2026" placeholder="상인 코드 입력 (예: IEUM-2026)" />
+            </div>
+            <div class="form-field">
+              <label for="regStoreNameInput" id="i18nRegStoreNameLabel">가게 이름 (필수, 최대 20자)</label>
+              <input type="text" id="regStoreNameInput" placeholder="예: 성우네 명물 씨앗호떡" maxlength="20" />
+            </div>
+            <div class="form-field">
+              <label for="regMarketSelect" id="i18nRegMarketLabel">소속 전통시장 (필수)</label>
+              <select id="regMarketSelect"></select>
+            </div>
+            <div class="form-field">
+              <label for="regMenusInput" id="i18nRegMenusLabel">대표 메뉴 (필수, 쉼표로 최대 3개)</label>
+              <input type="text" id="regMenusInput" placeholder="예: 꿀씨앗호떡, 흑임자호떡, 식혜" />
+            </div>
+            <div class="form-field">
+              <label for="regIntroInput" id="i18nRegIntroLabel">가게 한 줄 소개 (최대 40자)</label>
+              <input type="text" id="regIntroInput" placeholder="예: 25년째 직접 반죽해 굽는 겉바속촉 호떡" maxlength="40" />
+            </div>
+            <div class="form-field">
+              <label for="regEmojiSelect" id="i18nRegEmojiLabel">가게 대표 아이콘</label>
+              <select id="regEmojiSelect">
+                <option value="🥞">🥞 전 · 빈대떡 · 호떡</option>
+                <option value="🍢">🍢 어묵 · 분식 · 꼬치</option>
+                <option value="🍜">🍜 칼국수 · 국밥 · 면류</option>
+                <option value="🍗">🍗 닭강정 · 튀김 · 정육</option>
+                <option value="🍊">🍊 과일 · 떡 · 한과</option>
+                <option value="🦀">🦀 수산물 · 건어물 · 횟집</option>
+                <option value="🧣">🧣 의류 · 침구 · 잡화</option>
+                <option value="🍹">🍹 청년몰 카페 · 디저트</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="btnSubmitSignup">✨ 회원가입 완료 및 시작하기</button>
+
+          <div class="auth-switch-foot">
+            <span id="i18nAlreadyHaveAccount">이미 계정이 있으신가요?</span>
+            <button type="button" class="link-btn" id="btnGotoLogin">로그인하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 상단 바 -->
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="메뉴 열기">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="topbar-right">
+        <button type="button" class="role-badge-btn" id="roleBadgeBtn" title="로그인 역할 전환 / 로그아웃">
+          🛍️ 이용자
+        </button>
+        <button class="icon-btn" id="globeBtn" aria-label="언어 설정 (Language)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </button>
+        <button class="icon-btn" id="bellBtn" aria-label="전통 뉴스 · 소식">
+          <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="dot" aria-hidden="true"></span>
+        </button>
+        <button class="icon-btn" id="profileBtn" aria-label="내 기록 · 찜한 시장">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         뷰 1: 홈 (S02 전통시장 지도 & S03 시장 카드)
+         ========================================== -->
+    <div class="view active" id="view-home">
+      <section class="brand">
+        <img src="assets/logo.png" alt="전통시장 지도" class="brand-logo" id="brandLogoKo" />
+        <div class="brand-i18n" id="brandLogoI18n" hidden>
+          <img src="assets/awning.png" alt="" class="brand-awning" />
+          <h1 class="brand-title-text" id="i18nBrandTitle">Traditional Market Map</h1>
+        </div>
+        <p class="brand-desc" id="i18nBrandDesc">전국의 대표 전통시장을 한눈에,<br />숨은 맛과 이야기를 찾아보세요.</p>
+      </section>
+
+      <!-- 검색 & 내 주변 버튼 (F1-05, F1-06) -->
+      <div class="search-wrap">
+        <div class="search-row">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="searchInput" type="search" placeholder="전국 1,403개 시장명 또는 지역 검색" autocomplete="off" />
+          </label>
+          <button class="loc-btn" id="nearbyBtn" type="button" title="내 주변 전통시장 찾기">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+          </button>
+        </div>
+        <div class="search-panel" id="searchPanel" hidden>
+          <div class="region-chips" id="regionChips" role="tablist" aria-label="지역 필터"></div>
+          <div class="search-summary" id="searchSummary"></div>
+          <ul class="search-results" id="searchResults" role="listbox"></ul>
+        </div>
+      </div>
+
+      <!-- 전국 지도 (F1-01) -->
+      <main class="map-area" id="mapArea">
+        <div class="map" id="map">
+          <img src="assets/map.png" alt="전국 전통시장 지도" class="map-img" draggable="false" />
+        </div>
+      </main>
+
+      <!-- 시장 이벤트 카드 -->
+      <button class="event-card" id="eventCard" type="button">
+        <span class="event-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+        </span>
+        <span class="event-text">
+          <strong id="i18nEventTitle">시장 이벤트</strong>
+          <small id="i18nEventSub">지금 열리는 전통시장 행사와 축제!</small>
+        </span>
+        <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+
+      <!-- S03 시장 정보 카드 (F1-02, F1-07) -->
+      <section class="sheet" id="sheet" aria-hidden="true" aria-labelledby="sheetName">
+        <div class="sheet-handle" id="sheetHandle"></div>
+        <div class="sheet-head">
+          <div>
+            <h2 id="sheetName">시장명</h2>
+            <small class="sheet-en" id="sheetNameEn"></small>
+          </div>
+          <span class="chip" id="sheetRegion">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span></span>
+          </span>
+          <button class="icon-btn like" id="likeBtn" aria-label="찜하기" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+        </div>
+
+        <div class="sheet-body">
+          <div class="sheet-info">
+            <div class="info-row">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2Z"/></svg>
+              <div><b id="i18nFeat">특징</b><p id="sheetIntro"></p></div>
+            </div>
+            <div class="info-row" id="sheetStoresRow" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M5 12v8h14v-8"/></svg>
+              <div><b id="i18nRepStores">대표 점포</b><p id="sheetStores"></p></div>
+            </div>
+            <div class="info-row">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div><b id="i18nAddr">주소</b><p id="sheetAddr"></p></div>
+            </div>
+          </div>
+          <div class="sheet-photo" id="sheetPhoto">
+            <span class="photo-sign" id="sheetSign"></span>
+          </div>
+        </div>
+
+        <dl class="sheet-meta">
+          <div><dt id="i18nHours">운영시간</dt><dd id="sheetHours"></dd></div>
+          <div><dt id="i18nClosed">휴무일</dt><dd id="sheetClosed"></dd></div>
+          <div><dt id="i18nFood">대표 먹거리</dt><dd id="sheetFood"></dd></div>
+        </dl>
+
+        <!-- F1-07 시장 카드 → 추천 코스 / 전통 뉴스 바로 이동 -->
+        <div class="sheet-subactions">
+          <button type="button" class="btn-outline" id="sheetCourseBtn">
+            <svg viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4c3-2 6 2 9 0s5-1 7 0v9c-2-1-4-2-7 0s-6-2-9 0"/></svg>
+            <span id="i18nCourseBtn">추천 코스 · 인증</span>
+          </button>
+          <button type="button" class="btn-outline" id="sheetFeedBtn">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="m10 9 5 3-5 3V9z"/></svg>
+            <span id="i18nFeedBtn">시장 소식 보기</span>
+          </button>
+        </div>
+
+        <button class="btn-primary" id="routeBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="i18nRouteBtn">길찾기</span>
+          <svg class="ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </button>
+      </section>
+    </div>
+
+    <!-- ==========================================
+         뷰 2: 상인소개 & BTS TEST (F2)
+         ========================================== -->
+    <div class="view" id="view-merchant" hidden>
+      <div class="view-scroll">
+        <!-- [이용자 전용] 손님용 BTS TEST 배너 카드 (상인 로그인 시 숨김) -->
+        <section class="bts-hero" id="customerBtsHero">
+          <div class="bts-hero-badge">BEST TRADITIONAL MARKET TEST</div>
+          <h2 id="i18nBtsHeroTitle">나와 찰떡궁합인<br />전통시장 &amp; 상인은 누구?</h2>
+          <p id="i18nBtsHeroDesc">쇼핑 취향과 성격 유형 9문항으로 알아보는<br />나만의 시장 &amp; 명물 상인 매칭 테스트 (약 1분)</p>
+          <div class="bts-hero-actions">
+            <button type="button" class="btn-primary" id="startBtsBtn">BTS 테스트 시작하기</button>
+            <button type="button" class="btn-outline" id="prevBtsBtn" hidden>지난 결과 보기</button>
+          </div>
+        </section>
+
+        <!-- [상인 전용] 사장님 상인 모드 대시보드 (일반 이용자 로그인 시 완전히 숨김!) -->
+        <section class="bts-hero merchant-dashboard-hero" id="merchantOnlyDashboard" hidden>
+          <div class="bts-hero-badge" id="merchantDashBadge">🏪 사장님 전용 상인 모드</div>
+          <h2 id="merchantDashTitle">내 가게 성향 테스트 &amp; 상인 관리</h2>
+          <p id="merchantDashDesc">상인용 BTS 테스트(9문항)를 완료하면 성향이 잘 맞는 손님에게 사장님 가게가 자동 추천됩니다.</p>
+          <div class="merchant-dash-status" id="merchantDashStatusBox"></div>
+          <div class="bts-hero-actions" style="flex-direction:column; gap:8px;">
+            <button type="button" class="btn-primary" id="btnMerchantTakeTest">✨ 상인용 BTS 성향 테스트 시작 (9문항)</button>
+            <div style="display:flex; gap:8px; width:100%;">
+              <button type="button" class="btn-outline" id="btnMerchantEditProfile" style="flex:1;">📝 내 가게 프로필 · 노출 설정</button>
+              <button type="button" class="btn-outline" id="btnMerchantAddNewStore" style="flex:1;">➕ 신규 상인 추가 등록</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 대표 상인 이야기 목록 -->
+        <section class="section-block">
+          <div class="section-head">
+            <h3 id="i18nMerchantSecTitle">정(情)이 넘치는 대표 상인 이야기</h3>
+          </div>
+          <div class="merchant-filter" id="merchantFilter"></div>
+          <div class="merchant-list" id="merchantList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         뷰 3: 도장깨기 · 나의 시장 기록장 (F3)
+         ========================================== -->
+    <div class="view" id="view-stamp" hidden>
+      <div class="view-scroll">
+        <!-- 상단 요약 & 함께 깨기 -->
+        <section class="stamp-header-card">
+          <div class="stamp-title-row">
+            <div>
+              <span class="sub-badge" id="crewBadge">나만의 시장 기록장</span>
+              <h2 id="i18nStampHeaderTitle">전통시장 도장깨기</h2>
+            </div>
+            <button type="button" class="btn-sm" id="crewModalBtn">함께 깨기 👥</button>
+          </div>
+          <div class="stamp-stats">
+            <div><strong id="statStamps">0</strong><span id="i18nStatStamps">인증 시장</span></div>
+            <div><strong id="statSidos">0 / 17</strong><span id="i18nStatSidos">방문 시·도</span></div>
+            <div><strong id="statPhotos">0</strong><span id="i18nStatPhotos">앨범 사진</span></div>
+          </div>
+        </section>
+
+        <!-- F3-04 ~ F3-08 나의 시장 지도 (전국 / 시·도 전환 + 인증사진 클리핑) -->
+        <section class="card-section">
+          <div class="section-head">
+            <h3 id="i18nMyMapTitle">나의 시장 지도</h3>
+            <div class="head-controls">
+              <select id="stampSidoSelect" aria-label="시·도 선택"></select>
+              <button type="button" class="btn-sm" id="saveMapImgBtn">저장·공유</button>
+            </div>
+          </div>
+          <p class="section-desc" id="stampMapDesc">방문 인증을 완료하면 해당 지역 모양대로 내 인증사진이 지도에 채워져요!</p>
+          <div class="stamp-map-box" id="stampMapBox"></div>
+          <div class="stamp-action-bar">
+            <button type="button" class="btn-primary" id="openCheckinBtn">
+              <svg viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              <span id="i18nOpenCheckin">전통시장 방문 인증하기 (GPS · 사진)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- F3-01 시장별 추천 코스 -->
+        <section class="card-section" id="courseSection">
+          <div class="section-head">
+            <h3 id="i18nCourseSecTitle">시장별 추천 코스</h3>
+            <select id="courseMarketSelect" aria-label="코스 시장 선택"></select>
+          </div>
+          <div id="courseBox"></div>
+        </section>
+
+        <!-- F3-09 시장 앨범 -->
+        <section class="card-section">
+          <div class="section-head">
+            <h3 id="i18nAlbumSecTitle">시장 앨범</h3>
+            <button type="button" class="btn-sm" id="addAlbumPhotoBtn">+ 사진 추가</button>
+          </div>
+          <div class="album-grid" id="albumGrid"></div>
+        </section>
+
+        <!-- F3-12 먹거리 기록장 (먹은 음식 · 산 물건 · 만난 상인 3칸 카드) -->
+        <section class="card-section">
+          <div class="section-head">
+            <h3 id="i18nRecordSecTitle">먹거리 · 시장 기록장</h3>
+            <button type="button" class="btn-sm" id="addRecordBtn">+ 기록 추가</button>
+          </div>
+          <div class="record-counters" id="recordCounters">
+            <button type="button" class="rec-card active" data-rtype="food">
+              <span class="rec-emoji">🍢</span>
+              <strong id="cntFood">0</strong>
+              <small id="i18nRecFood">먹은 음식</small>
+            </button>
+            <button type="button" class="rec-card" data-rtype="goods">
+              <span class="rec-emoji">🛍️</span>
+              <strong id="cntGoods">0</strong>
+              <small id="i18nRecGoods">산 물건</small>
+            </button>
+            <button type="button" class="rec-card" data-rtype="merchant">
+              <span class="rec-emoji">😊</span>
+              <strong id="cntMerchant">0</strong>
+              <small id="i18nRecMerchant">만난 상인</small>
+            </button>
+          </div>
+          <ul class="record-list" id="recordList"></ul>
+        </section>
+
+        <!-- F3-10 시장 가계부 -->
+        <section class="card-section">
+          <div class="section-head">
+            <h3 id="i18nExpenseSecTitle">시장 가계부</h3>
+            <button type="button" class="btn-sm" id="addExpenseBtn">+ 지출 추가</button>
+          </div>
+          <div class="expense-summary" id="expenseSummary"></div>
+          <ul class="expense-list" id="expenseList"></ul>
+        </section>
+
+        <!-- F3-11 시장 일기장 -->
+        <section class="card-section">
+          <div class="section-head">
+            <h3 id="i18nDiarySecTitle">시장 일기장</h3>
+            <button type="button" class="btn-sm" id="addDiaryBtn">+ 일기 쓰기</button>
+          </div>
+          <div class="diary-list" id="diaryList"></div>
+        </section>
+
+        <!-- F3-13 방문 캘린더 -->
+        <section class="card-section">
+          <div class="section-head">
+            <h3 id="i18nCalSecTitle">방문 캘린더</h3>
+            <div class="cal-nav">
+              <button type="button" class="btn-sm" id="calPrevBtn">◀</button>
+              <strong id="calMonthLabel"></strong>
+              <button type="button" class="btn-sm" id="calNextBtn">▶</button>
+            </div>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div class="cal-day-detail" id="calDayDetail"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         뷰 4: 전통 뉴스 & 시장 이벤트 (F4)
+         ========================================== -->
+    <div class="view" id="view-news" hidden>
+      <div class="view-scroll">
+        <section class="card-section">
+          <div class="section-head">
+            <h3 id="i18nNewsEventTitle">🎉 지금 열리는 시장 이벤트 · 축제</h3>
+            <small id="i18nNewsEventSub">전국 전통시장 행사 안내</small>
+          </div>
+          <div class="event-list" id="eventList"></div>
+        </section>
+
+        <section class="card-section">
+          <div class="section-head">
+            <h3 id="i18nNewsFeedTitle">📸 실시간 #전통시장 뉴스 피드</h3>
+            <div class="head-controls">
+              <button type="button" class="btn-sm" id="adminFeedToggleBtn">관리자 모드</button>
+            </div>
+          </div>
+          <div class="feed-controls">
+            <div class="feed-tabs" id="feedTypeTabs">
+              <button type="button" class="chip-btn active" data-ftype="ALL" id="i18nFilterAll">전체</button>
+              <button type="button" class="chip-btn" data-ftype="VIDEO" id="i18nFilterVideo">영상 🎬</button>
+              <button type="button" class="chip-btn" data-ftype="IMAGE" id="i18nFilterPhoto">사진 📷</button>
+            </div>
+            <select id="feedMarketFilter" aria-label="시장별 태그 필터"></select>
+            <select id="feedSortSelect" aria-label="정렬">
+              <option value="popular" id="i18nSortPopular">인기순</option>
+              <option value="recent" id="i18nSortRecent">최신순</option>
+            </select>
+          </div>
+          <div class="feed-list" id="feedList"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 하단 탭 (시안의 3탭 유지: 상인소개 / 홈 / 도장깨기) -->
+    <nav class="tabbar" aria-label="하단 탭">
+      <button class="tab" data-tab="merchant" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5-5h-15Z"/><path d="M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3"/><path d="M5 12v9h14v-9"/><path d="M10 21v-5h4v5"/></svg>
+        <span id="i18nTabMerchant">상인소개</span>
+      </button>
+      <button class="tab active" data-tab="home" aria-current="page" type="button">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg>
+        <span id="i18nTabHome">홈</span>
+      </button>
+      <button class="tab" data-tab="stamp" type="button">
+        <svg viewBox="0 0 24 24"><path d="M4 22V4"/><path d="M4 4c3-2 6 2 9 0s5-1 7 0v9c-2-1-4-2-7 0s-6-2-9 0"/></svg>
+        <span id="i18nTabStamp">도장깨기</span>
+      </button>
+    </nav>
+
+    <!-- 사이드 메뉴 (언어 설정 C1 & 전체 화면 바로가기) -->
+    <div class="drawer-dim" id="drawerDim" hidden></div>
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <img src="assets/awning.png" alt="" style="width:45%" />
+        <p id="i18nDrawerSlogan">이음 · 사람과 전통시장을 이음하다</p>
+      </div>
+      <h3 id="i18nDrawerLangTitle">다국어 설정 (Language)</h3>
+      <ul class="lang-list" id="langList"></ul>
+      <h3 id="i18nDrawerMenuTitle">전체 서비스 메뉴</h3>
+      <ul class="menu-list" id="drawerMenu">
+        <li><button type="button" data-nav="home" id="i18nNavHome">🗺️ 전통시장 지도 (홈)</button></li>
+        <li><button type="button" data-nav="merchant" id="i18nNavMerchant">🧣 대표 상인 소개</button></li>
+        <li><button type="button" data-nav="bts" id="i18nNavBts">✨ BTS TEST (베스트 시장 테스트)</button></li>
+        <li><button type="button" data-nav="stamp" id="i18nNavStamp">🚩 도장깨기 · 나의 시장 기록장</button></li>
+        <li><button type="button" data-nav="news" id="i18nNavNews">📸 전통 뉴스 · 시장 이벤트</button></li>
+        <li><button type="button" data-nav="settings" id="i18nNavSettings">⚙️ 앱 설정 · 개인정보 처리방침</button></li>
+      </ul>
+    </aside>
+
+    <!-- 공용 모달 컨테이너 (BTS 퀴즈, 인증 촬영, 가계부/일기 작성, 설정 등) -->
+    <div class="modal-dim" id="modalDim" hidden>
+      <div class="modal-card" id="modalCard" role="dialog" aria-modal="true"></div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="js/markets.js?v=20261127v13"></script>
+  <script src="js/content.js?v=20261127v13"></script>
+  <script src="js/i18n_all.js?v=20261127v13"></script>
+  <script src="js/main.js?v=20261127v13"></script>
+  <script src="js/bts_matching_ui.js?v=20261127v13"></script>
+</body>
+</html>
